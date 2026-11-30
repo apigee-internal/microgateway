@@ -21,9 +21,11 @@ RUN addgroup --system --gid 101 apigee && \
 
 ENV NODE_ENV=production
 
+ARG EDGEMICRO_VERSION=""
+
 #install node.js
 RUN chmod +x /tmp/installnode.sh && \
-    /bin/bash /tmp/installnode.sh && \
+    /bin/bash /tmp/installnode.sh "${EDGEMICRO_VERSION}" && \
     rm -f /tmp/installnode.sh && \
     userdel --remove node
 
