@@ -54,11 +54,7 @@ if [ ! -f ~/.docker/config.json ] || ! grep -q "gcr.io" ~/.docker/config.json; t
   gcloud auth configure-docker gcr.io --quiet
 fi
 
-# Always restore installnode.sh on exit
-trap 'mv -f installnode.sh.bak installnode.sh 2>/dev/null || true' EXIT
-sed -i.bak "s|npm install.*-g edgemicro.*|npm install --omit=dev --omit=optional -g edgemicro@$version|g" installnode.sh
-
-docker build --provenance=false --pull --no-cache -t edgemicro:$image_tag "$DIR"
+docker build --provenance=false --pull --no-cache --build-arg "EDGEMICRO_VERSION=${version}" -t "edgemicro:${image_tag}" "$DIR"
 
 for t in "${tags_to_push[@]}"; do
   echo "Pushing: gcr.io/$project_id/edgemicro:$t"
